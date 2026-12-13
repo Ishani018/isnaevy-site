@@ -4,144 +4,126 @@
     <meta name="google-adsense-account" content="ca-pub-9284664302294987">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FBF3EA" />
-    <meta name="description" content="Isnaevy is an independent studio by Ishani: interactive experiences like Eleven Eleven, games like Potted and Finlit, creative tools like Vera and Scoreplay Studio, and a journal of field notes." />
-    <title>Isnaevy — made with intent</title>
+    <meta name="theme-color" content="#f3ecfb" />
+    <meta name="description" content="Ishani Chakraborty: computer science student researching AI security and LLM agent safety, and building games and tools along the way." />
+    <title>Ishani Chakraborty — AI security research and explorations</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" /></noscript>
-    <style>html{background:#FBF3EA}.photo-hero{background:#2d2018}</style>
-    <link rel="preload" as="image" href="assets/hero-desk.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="home.css" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" /></noscript>
+    <style>html{background:#f3ecfb}html[data-mode="dark"]{background:#17131f}</style>
+    <script>(function(){var d=document.documentElement;d.classList.add("js");try{var m=localStorage.getItem("isnaevy-mode");if(!m&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)m="dark";if(m==="dark")d.setAttribute("data-mode","dark")}catch(e){}})();</script>
+    <link rel="stylesheet" href="os.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9284664302294987" crossorigin="anonymous"></script>
   </head>
   <body>
-    <main id="top">
-      <!-- Full-bleed photo hero with the nav overlaid directly on the photo
-           (transparent bar, white text) instead of a separate bar above it.
-           GRAPHIC SLOT: swap assets/hero-desk.webp for a different photo
-           any time — everything else adapts. -->
-      <section class="photo-hero">
-        <img src="assets/hero-desk.webp" fetchpriority="high" decoding="async" width="1671" height="941" alt="A cozy sunlit desk with a laptop open to the Isnaevy wordmark, plants, and a notebook" />
-        <header class="site-nav site-nav--overlay">
-          <div class="site-nav-inner">
-            <a href="#top" class="site-logo" aria-label="Isnaevy home"><img src="assets/isnaevy-logo-white.png" alt="Isnaevy" /></a>
-            <ul class="site-nav-links">
-              <li><a href="#top" class="active">Home</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="#work">Work</a></li>
-              <li><a href="journal.html">Journal</a></li>
-              <li><a href="contact.html">Contact</a></li>
-            </ul>
-            <a href="contact.html" class="site-nav-cta">Let's work <span>→</span></a>
-          </div>
-        </header>
-        <div class="photo-hero-copy">
-          <h1>Small ideas,<br /><em>fully</em> executed.</h1>
-          <p>I design, code, and create — from interactive experiences to cozy games and tools.</p>
-          <div class="photo-hero-actions">
-            <a href="#work" class="home-btn home-btn-hero-primary">View Projects <span>→</span></a>
-            <a href="about.html" class="home-btn home-btn-hero-outline">About Me</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Featured work — flush, edge-to-edge tiles (no gutters), the project
-           grid leads right after the hero so the work is the focus. Each
-           tile is a single link straight to that project's detail page. -->
-      <section id="work" class="work-section">
-        <div class="work-section-head reveal">
-          <p class="home-eyebrow">02 — Featured work</p>
-          <h2>What I've been building.</h2>
-        </div>
-        <div class="project-tiles">
-          <a class="project-tile featured" href="https://eleveneleven.isnaevy.com/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/eleven-eleven-poster.jpg" alt="Eleven Eleven, an interactive wish-making experience" loading="lazy" />
-            <div class="project-tile-info">
-              <span class="project-tag">Interactive experience <span class="work-status is-live">● Live</span></span>
-              <h3>Eleven Eleven</h3>
-              <p>A little space for wishes, wonder, and the magic of 11:11.</p>
-              <span class="tile-view">Explore <span>↗︎</span></span>
-            </div>
-          </a>
-          <a class="project-tile" href="vera.html">
-            <img src="assets/vera-icon.webp" alt="Vera, an independent creative canvas" loading="lazy" />
-            <div class="project-tile-info">
-              <span class="project-tag">Creative canvas <span class="work-status">Coming soon</span></span>
-              <h3>Vera</h3>
-              <p>Designing, arranging, and bringing ideas to life.</p>
-              <span class="tile-view">View project <span>→</span></span>
-            </div>
-          </a>
-          <a class="project-tile" href="finlit.html">
-            <img src="assets/finlit-poster.jpg" alt="Finlit — grow your family, grow your wealth" loading="lazy" />
-            <div class="project-tile-info">
-              <span class="project-tag">Game <span class="work-status">In development</span></span>
-              <h3>Finlit</h3>
-              <p>A pixel-art life sim about money, work, and choices.</p>
-              <span class="tile-view">View project <span>→</span></span>
-            </div>
-          </a>
-          <a class="project-tile" href="potted.html">
-            <img src="assets/potted-poster.webp" alt="Potted — a cozy pixel-art plant nursery game, coming soon" loading="lazy" />
-            <div class="project-tile-info">
-              <span class="project-tag">Game <span class="work-status">In development</span></span>
-              <h3>Potted</h3>
-              <p>Buy seeds, water plants, and decorate cozy rooms.</p>
-              <span class="tile-view">View project <span>→</span></span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <div class="site-content">
-        <section class="content-block reveal" id="about">
-          <div class="block-head"><p class="block-num">01</p><h2>About</h2><span class="block-rule"></span></div>
-          <div class="about-text">
-            <p>Isnaevy is my home for independent projects — <strong>games, interactive experiences, and creative tools</strong>, each built solo and given room to become fully itself.</p>
-            <p>It started with Vera, a creative canvas I'm still shaping, and has grown to include a wish-making experience, a couple of pixel-art games, and a set of small zero-dependency tools for other makers. I write up the decisions and lessons behind them in the <a href="journal.html">field notes</a>.</p>
-          </div>
-        </section>
-
-        <section class="content-block reveal" id="explore">
-          <div class="block-head"><p class="block-num">02</p><h2>Also building</h2><span class="block-rule"></span></div>
-          <div class="explore-list">
-            <a class="explore-row" href="journal.html">
-              <div class="explore-row-main"><h4>Field Notes</h4><p>Design decisions, open questions, and lessons from making digital objects.</p></div>
-              <span class="explore-row-arrow">↗︎</span>
-            </a>
-            <a class="explore-row" href="clipper.html">
-              <div class="explore-row-main"><h4>Clipper</h4><p>A zero-dependency browser tool that removes sprite backgrounds losslessly.</p></div>
-              <span class="explore-row-arrow">↗︎</span>
-            </a>
-            <a class="explore-row" href="plopper.html">
-              <div class="explore-row-main"><h4>Plopper</h4><p>Arrange sprite assets with exact center coordinates, right in the browser.</p></div>
-              <span class="explore-row-arrow">↗︎</span>
-            </a>
-          </div>
-        </section>
-
-        <footer class="content-block contact-block reveal" id="contact">
-          <div class="block-head"><p class="block-num">03</p><h2>Get in touch</h2><span class="block-rule"></span></div>
-          <p>Got an idea for a collab or project? Always open to thoughtful ideas — reach out and let's talk about what you're building.</p>
-          <div class="contact-actions">
-            <a href="mailto:ishani.chakraborty2005@gmail.com" class="home-btn home-btn-primary">Email the studio</a>
-            <a href="about.html" class="home-btn home-btn-outline-ink">About the studio</a>
-          </div>
-          <div class="site-social-mobile">
-            <a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="journal.html">Journal</a>
-            <a href="privacy.html">Privacy</a>
-          </div>
-          <p class="site-credit">© <span id="year">2026</span> Isnaevy — thoughtfully made, one idea at a time.</p>
-        </footer>
+    <header class="os-bar">
+      <a class="os-logo" href="index.html" aria-label="Isnaevy home"><img class="logo-light" src="assets/isnaevy-logo.png" alt="Isnaevy" /><img class="logo-dark" src="assets/isnaevy-logo-white.png" alt="" /></a>
+      <nav class="os-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="index.html#work" data-open="projects">Projects</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
+      <div class="os-right"><span class="os-clock" id="os-clock" aria-label="Time in India"></span><button class="mode-btn" id="mode-btn" type="button" aria-pressed="false" aria-label="Dark mode"><span class="mode-knob"></span></button></div>
+    </header>
+    <main class="desktop" id="top">
+      <div class="dicons" id="work">
+        <button class="dicon" type="button" data-open="about"><span class="dicon-tile tone-pink"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z"/><path class="px-cut" d="M2 2h1v2h-1zM5 2h1v2h-1zM2 5h4v1h-4z"/></svg></span><span class="dicon-label">about.txt</span></button>
+        <button class="dicon" type="button" data-open="research"><span class="dicon-tile tone-purple"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M1 1h6v3h-1v2h-1v1h-2v-1h-1v-2h-1z"/><path class="px-cut" d="M3 3h2v1h-2z"/></svg></span><span class="dicon-label">research</span></button>
+        <button class="dicon" type="button" data-open="projects"><span class="dicon-tile tone-blue"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M0 2h3v1h5v5h-8z"/></svg></span><span class="dicon-label">projects</span></button>
+        <button class="dicon" type="button" data-open="now"><span class="dicon-tile tone-mint"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z"/><path class="px-cut" d="M4 2h1v2h2v1h-3z"/></svg></span><span class="dicon-label">now.txt</span></button>
+        <button class="dicon" type="button" data-open="highlights"><span class="dicon-tile tone-yellow"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M3 0h2v2h3v2h-1v1h-1v3h-1v-1h-2v1h-1v-3h-1v-1h-1v-2h3z"/></svg></span><span class="dicon-label">highlights</span></button>
+        <button class="dicon" type="button" data-open="guestbook"><span class="dicon-tile tone-pink"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M1 1h6v6h-6z"/><path class="px-cut" d="M2 2h4v1h-4zM2 4h3v1h-3z"/></svg></span><span class="dicon-label">guestbook</span></button>
+        <a class="dicon" href="journal.html"><span class="dicon-tile tone-purple"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M1 0h4v1h1v1h1v6h-6z"/><path class="px-cut" d="M2 3h4v1h-4zM2 5h4v1h-4z"/></svg></span><span class="dicon-label">journal</span></a>
+        <a class="dicon" href="assets/Ishani-Chakraborty-CV.pdf" id="cv-icon" hidden download><span class="dicon-tile tone-blue"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M3 0h2v3h2v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h2zM0 7h8v1h-8z"/></svg></span><span class="dicon-label">cv.pdf</span></a>
+        <button class="dicon" type="button" data-open="contact"><span class="dicon-tile tone-mint"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="px" d="M0 1h8v6h-8z"/><path class="px-cut" d="M1 2h1v1h1v1h2v-1h1v-1h1v1h-1v1h-1v1h-2v-1h-1v-1h-1z"/></svg></span><span class="dicon-label">contact</span></button>
       </div>
+      <div class="wins">
+        <section class="win win-hello" id="win-hello" data-win="hello" data-w="640" data-x="236" data-y="40" aria-labelledby="wt-hello">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-hello">hello.txt</h2><button class="win-close" type="button" aria-label="Close hello.txt">×</button></header>
+          <div class="win-body">
+            <img class="sticker sticker-a" src="assets/Cute Pixel Cat Editor Sticker.png" alt="" width="170" height="137" />
+            <img class="sticker sticker-b" src="assets/Kawaii Pastel Study Sticker Set.png" alt="" width="150" height="98" />
+            <p class="eyebrow">Ishani Chakraborty</p>
+            <h1>I research AI security and <em>explore</em> the rest.</h1>
+            <p class="lede">Computer science student at PES University. I study how LLM agents get attacked and how to stop it, and I build things to understand whatever I'm curious about next.</p>
+            <div class="btn-row"><button class="btn btn-solid" type="button" data-open="research">Open research</button><button class="btn" type="button" data-open="about">About me</button></div>
+            <p class="hint">This is a desktop. Click the icons to open things.<span class="wide-only"> Drag the windows around.</span></p></div>
+        </section>
+        <section class="win " id="win-now" data-win="now" data-w="330" data-x="-40" data-y="70" aria-labelledby="wt-now">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-now">now.txt</h2><button class="win-close" type="button" aria-label="Close now.txt">×</button></header>
+          <div class="win-body">
+            <p class="meta">Updated December 2026</p>
+            <ul class="nowlist">
+              <li><b>Researching</b><span>Runtime defenses for LLM agents, with Kavach.</span></li>
+              <li><b>Making</b><span>Potted, a cozy plant nursery game.</span></li>
+              <li><b>Wondering</b><span><em>What does a benchmark score really tell you about risk?</em></span></li>
+            </ul>
+            <p><a class="more" href="now.html">Open the Now page →</a></p></div>
+        </section>
+        <section class="win " id="win-about" data-win="about" data-w="520" hidden aria-labelledby="wt-about">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-about">about.txt</h2><button class="win-close" type="button" aria-label="Close about.txt">×</button></header>
+          <div class="win-body">
+            <p class="big">I'm Ishani. I work on <em>AI security</em>: what happens when a language model is given tools, reads something an attacker wrote, and starts acting on it.</p>
+            <p>Research is the part of my work I care about most, and it grew out of a habit of poking at things. I started with capture-the-flag forensics, moved to prompt injection, and now spend my time on runtime defenses for LLM agents. I have also worked on how to price the risk of deploying them.</p>
+            <p>I learn by exploring. When something interests me I build a version of it, whether that is a security monitor, a pixel-art game, or a 3D model of a campus corridor. Isnaevy is where all of it lives.</p>
+            <p><a class="more" href="about.html">Read the longer version →</a></p></div>
+        </section>
+        <section class="win " id="win-research" data-win="research" data-w="560" hidden aria-labelledby="wt-research">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-research">research</h2><button class="win-close" type="button" aria-label="Close research">×</button></header>
+          <div class="win-body">
+            <a class="rcard" href="research.html#kavach"><span class="meta">Capstone · PES University · Ongoing</span><h3>Kavach: a runtime security monitor for LLM agents</h3><p>Sits between an agent and its tools and blocks attacker-injected actions. On a 519-case benchmark of real exploits it caught 90.1% of shell-command attacks with zero false positives.</p></a>
+            <a class="rcard" href="research.html#pricing"><span class="meta">Research internship · IIT Kharagpur · 2026</span><h3>Pricing the risk of deploying LLMs</h3><p>A risk model that turns AI security benchmark results and a governance checklist into a cyber insurance premium.</p></a>
+            <a class="rcard" href="research.html#unlearning"><span class="meta">Research · 2026</span><h3>Can a shared model prove it forgot your data?</h3><p>A 31-client federated learning testbed on clinical case reports. The answer: usually not.</p></a>
+            <a class="rcard" href="research.html#reports"><span class="meta">Research internship · SPJIMR · 2026</span><h3>Finding themes in 473 sustainability reports</h3><p>A pipeline that turned BRSR filings into 49,178 structured paragraphs and 122 topics.</p></a>
+            <p><a class="more" href="research.html">Open the full research page →</a></p></div>
+        </section>
+        <section class="win " id="win-projects" data-win="projects" data-w="640" hidden aria-labelledby="wt-projects">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-projects">projects</h2><button class="win-close" type="button" aria-label="Close projects">×</button></header>
+          <div class="win-body">
+            <p class="win-deck">Things I built to find out. Each one started as a question.</p>
+            <div class="pgrid">
+              <a class="ptile" href="https://eleveneleven.isnaevy.com/" target="_blank" rel="noopener noreferrer"><img src="assets/eleven-eleven-poster.jpg" alt="" loading="lazy" /><span class="meta">Interactive · Live</span><h3>Eleven Eleven</h3><p>A little space for wishes and the magic of 11:11.</p></a>
+              <a class="ptile" href="finlit.html"><img src="assets/finlit-poster.jpg" alt="" loading="lazy" /><span class="meta">Game · In development</span><h3>Finlit</h3><p>A pixel-art life sim about money, work, and choices.</p></a>
+              <a class="ptile" href="potted.html"><img src="assets/potted-poster.webp" alt="" loading="lazy" /><span class="meta">Game · In development</span><h3>Potted</h3><p>Buy seeds, water plants, and decorate cozy rooms.</p></a>
+              <a class="ptile" href="vera.html"><img src="assets/vera-icon.webp" alt="" loading="lazy" /><span class="meta">Creative canvas · Coming soon</span><h3>Vera</h3><p>Designing, arranging, and bringing ideas to life.</p></a>
+            </div>
+            <ul class="rows">
+              <li><a href="https://github.com/Ishani018/mini-raft" target="_blank" rel="noreferrer"><b>MiniRaft</b><span>A fault-tolerant key-value store on the Raft consensus algorithm.</span></a></li>
+              <li><a href="https://github.com/Ishani018/Pramaan" target="_blank" rel="noreferrer"><b>Pramaan</b><span>A multi-agent credit appraisal system.</span></a></li>
+              <li><a href="scoreplay.html"><b>Scoreplay Studio</b><span>A sheet-music player.</span></a></li>
+              <li><a href="clipper.html"><b>Clipper</b><span>Removes sprite backgrounds losslessly, in the browser.</span></a></li>
+              <li><a href="plopper.html"><b>Plopper</b><span>Places sprite assets with exact coordinates.</span></a></li>
+            </ul></div>
+        </section>
+        <section class="win " id="win-highlights" data-win="highlights" data-w="480" hidden aria-labelledby="wt-highlights">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-highlights">highlights</h2><button class="win-close" type="button" aria-label="Close highlights">×</button></header>
+          <div class="win-body">
+            <ul class="nowlist">
+              <li><b>Security</b><span>1st place at the PES OS Forensic Edition CTF.</span></li>
+              <li><b>Research</b><span>Kavach was selected for the JPMC Innovation Panel.</span></li>
+              <li><b>Open source</b><span>Diagnosed two defects in OpenClaw's tool-call hook while building Kavach. Both were later fixed upstream.</span></li>
+              <li><b>Games</b><span>Designed and built <a href="finlit.html">Finlit</a> and <a href="potted.html">Potted</a> on my own.</span></li>
+            </ul></div>
+        </section>
+        <section class="win " id="win-guestbook" data-win="guestbook" data-w="460" hidden aria-labelledby="wt-guestbook">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-guestbook">guestbook</h2><button class="win-close" type="button" aria-label="Close guestbook">×</button></header>
+          <div class="win-body">
+            <p class="win-deck">Leave a note. Entries are GitHub issues on this site's repo, so you sign with a GitHub account.</p>
+            <div class="btn-row"><a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://github.com/Ishani018/isnaevy-site/issues/new?title=Guestbook%3A+hello+from+&amp;body=Write+your+note+here.">Sign the guestbook ↗</a></div>
+            <ul class="gb-list" id="gb-list" aria-live="polite"><li class="gb-empty">Open this window to load notes.</li></ul></div>
+        </section>
+        <section class="win " id="win-contact" data-win="contact" data-w="420" hidden aria-labelledby="wt-contact">
+          <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="win-title" id="wt-contact">contact</h2><button class="win-close" type="button" aria-label="Close contact">×</button></header>
+          <div class="win-body">
+            <p class="big">I'm always glad to talk about AI security, research ideas, or something you're building.</p>
+            <ul class="rows">
+              <li><a href="mailto:ishani.chakraborty2005@gmail.com"><b>Email</b><span>ishani.chakraborty2005@gmail.com</span></a></li>
+              <li><a href="https://github.com/Ishani018" target="_blank" rel="noreferrer"><b>GitHub</b><span>Ishani018</span></a></li>
+              <li><a href="https://www.linkedin.com/in/ishani-chakraborty-722708296/" target="_blank" rel="noreferrer"><b>LinkedIn</b><span>Ishani Chakraborty</span></a></li>
+            </ul></div>
+        </section>
+      </div>
+      <footer class="os-foot">© <span id="year">2026</span> Ishani Chakraborty · Isnaevy <a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub</a></footer>
     </main>
-    <script src="script.js"></script>
+    <script src="os.js"></script>
   </body>
 </html>
-

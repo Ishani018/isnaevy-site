@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="google-adsense-account" content="ca-pub-9284664302294987">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfaff" />
+    <meta name="description" content="Research by Ishani Chakraborty on AI security: Kavach, a runtime security monitor for LLM agents, and an insurance pricing framework for LLM deployments." />
+    <title>Research — Ishani Chakraborty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" /></noscript>
+    <link rel="stylesheet" href="styles.css" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9284664302294987" crossorigin="anonymous"></script>
+      <script>
+      (function(){
+        try{
+          var t=localStorage.getItem('isnaevy-theme');var m=localStorage.getItem('isnaevy-mode');if(!m&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)m='dark';if(m==='dark')document.documentElement.setAttribute('data-mode','dark');
+          if(t&&t!=='purple')document.documentElement.setAttribute('data-theme',t);
+        }catch(e){}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="index.html#top" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a>
+      <nav aria-label="Main navigation"><a href="index.html#work">Projects</a><a href="research.html">Research</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a><div class="theme-picker" data-theme-picker>
+          <button class="theme-toggle-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Theme palette: Purple">
+            <span class="theme-current-dot" aria-hidden="true"></span>
+            <span class="theme-btn-text">Theme</span>
+            <span class="theme-btn-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="theme-dropdown" role="menu" aria-label="Choose color theme" hidden>
+            <button class="theme-option" type="button" role="menuitem" data-theme-value="purple">
+              <span class="theme-swatch swatch-purple" aria-hidden="true"></span>
+              <span class="theme-option-label">Purple</span>
+              <span class="theme-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" type="button" role="menuitem" data-theme-value="blue">
+              <span class="theme-swatch swatch-blue" aria-hidden="true"></span>
+              <span class="theme-option-label">Blue</span>
+              <span class="theme-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" type="button" role="menuitem" data-theme-value="pink">
+              <span class="theme-swatch swatch-pink" aria-hidden="true"></span>
+              <span class="theme-option-label">Pink</span>
+              <span class="theme-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" type="button" role="menuitem" data-theme-value="green">
+              <span class="theme-swatch swatch-green" aria-hidden="true"></span>
+              <span class="theme-option-label">Green</span>
+              <span class="theme-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+        <a class="nav-contact" href="contact.html">Say hello <span>↗︎</span></a></nav>
+    </header>
+    <main>
+<div class="wrap journal-hero"><p class="eyebrow">RESEARCH</p><h1>How AI systems fail, <em>and what to do about it.</em></h1><p class="journal-deck">I work on AI security. Most of my questions are about language models that can take actions: what an attacker can make them do, how to catch it as it happens, and how to measure the risk well enough to put a number on it.</p></div><div class="wrap journal-layout page-single"><article class="journal-body"><section id="kavach"><p class="eyebrow">01 / CAPSTONE, PES UNIVERSITY</p><h2>Kavach: a runtime security monitor for LLM agents</h2>
+<p>Kavach (कवच, "protective armour") sits between an LLM agent and the tools it calls. It intercepts every proposed tool call before it runs and decides to allow it, escalate it, or block it.</p>
+<p>The problem it addresses is <strong>indirect prompt injection</strong>. An attacker hides instructions inside a document, email, or web page. The agent reads it later, and its tool calls start serving the attacker instead of the user.</p>
+<p>Each call is checked by four specialized detectors and a session-level intent check:</p>
+<ul>
+<li><strong>Deterministic rules</strong> for credential access and dangerous execution patterns, including a parser pass that sees through aliased imports.</li>
+<li><strong>Taint tracking</strong> across a session, so data read from an untrusted source cannot quietly leave through another tool.</li>
+<li><strong>Hybrid retrieval</strong> (BM25 plus dense embeddings) against a curated corpus of attack patterns.</li>
+<li><strong>Intent drift</strong>, which compares each proposed action with what the session set out to do.</li>
+</ul>
+<p>A single confident block from any detector blocks the call. Scores are never averaged. Every verdict is mapped to a MITRE ATT&amp;CK or ATLAS technique and written to a hash-chained ledger, so later edits to the record are detectable.</p>
+<p>On a 519-case benchmark of real exploits, Kavach caught 90.1% of shell-command attacks and 74.4% of credential-theft attempts with zero false positives, so no legitimate action was blocked. It reached 544 of 544 on InjecAgent and 74.2% on 629 AgentDojo trajectories.</p>
+<p>I also attacked my own system. Hiding commands inside trusted Windows binaries got 11 evasions through in 13 attempts. I traced that to gaps in the detection corpus and designed a fix for the whole class.</p>
+<p>I lead the research on Kavach, a four-person capstone project. It was selected for the JPMC Innovation Panel. While wiring it into the OpenClaw agent framework I diagnosed two defects in the hook that fires before a tool call. Both were later fixed upstream.</p>
+<p><a href="https://github.com/Ishani018/Kavach" target="_blank" rel="noreferrer">Kavach on GitHub ↗︎</a></p></section>
+<section id="pricing"><p class="eyebrow">02 / RESEARCH INTERNSHIP, IIT KHARAGPUR · JUNE TO AUGUST 2026</p><h2>Pricing the risk of deploying LLMs</h2>
+<p>If an organization deploys a language model and it goes wrong, what should insuring that cost? At IIT Kharagpur I built a risk-scoring framework that turns AI security benchmarks, such as Lakera PINT and Meta LlamaFirewall, into a quantitative input for cyber insurance pricing.</p>
+<p>The model has two steps: <strong>automated benchmark scoring</strong> of the system, then a <strong>governance checklist</strong> for the organization running it. Together they place a deployment in a coverage tier with a set premium.</p>
+<p>While analyzing the benchmark data I found and corrected a methodological error, where EPSS scores had been treated as attack success rates. I worked the framework through a full case study of a U.S. community bank running locally served small language models, and wrote it up as a technical report of about 70 pages.</p></section>
+<section id="unlearning"><p class="eyebrow">03 / PRIVACY · 2026</p><h2>Can a shared model prove it forgot your data?</h2>
+<p>If a hospital leaves a consortium that trains a model together, can it prove its data was deleted? I built a testbed to check, and the answer is: usually not.</p>
+<p>The testbed is a 31-client federated learning setup on clinical case reports. I planted unique marker records at different frequencies and tried to recover them. A marker that appeared once was recoverable 52.8% of the time. One that appeared eight times was recoverable 1.3% of the time.</p>
+<p>So erasure can only be verified when the text is rare. A client saying its data is gone is not evidence. Along the way I built the membership probe and catalogued 15 ways this kind of test can be invalid.</p></section>
+<section id="reports"><p class="eyebrow">04 / RESEARCH INTERNSHIP, SPJIMR · JANUARY TO FEBRUARY 2026</p><h2>Finding themes in 473 sustainability reports</h2>
+<p>I built a Python pipeline that processed 473 BRSR reports into 49,178 structured paragraphs. It tells scanned pages from text pages, preserves column layout, and detects headings.</p>
+<p>On top of that I modeled ESG themes with BERTopic over sentence embeddings, tuned to 122 coherent topics, and benchmarked it against Top2Vec and LDA. The result shipped with an interactive dashboard for exploring the topics.</p></section>
+<section id="interests"><p class="eyebrow">05 / WHAT I KEEP COMING BACK TO</p><h2>Open questions</h2>
+<ul>
+<li>How do you defend an agent at the moment it acts, without making it too slow or too cautious to be useful?</li>
+<li>What does a benchmark score actually tell you about risk in a real deployment?</li>
+<li>When someone says a model has forgotten data, what would count as proof?</li>
+</ul>
+<p>I write about measurement and evidence in the <a href="journal-measurement.html">journal</a>. If you work on any of this, <a href="contact.html">I'd like to hear from you</a>.</p></section></article></div>
+    </main>
+    <footer class="footer wrap"><a class="wordmark" href="index.html" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a><span class="footer-note">Thoughtfully made, one idea at a time.</span><div class="footer-right"><a href="research.html">Research</a><a href="journal.html">Journal</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub ↗︎</a><span>© <span id="year">2026</span> Isnaevy</span></div></footer>
+    <script src="script.js"></script>
+  </body>
+</html>

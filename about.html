@@ -5,8 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fcfaff" />
-    <meta name="description" content="About Isnaevy, an independent studio by Ishani making games, creative tools, and applied research projects." />
-    <title>About — Isnaevy</title>
+    <meta name="description" content="About Ishani Chakraborty, a computer science student at PES University researching AI security and building games and tools." />
+    <title>About — Ishani Chakraborty</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -16,7 +16,7 @@
       <script>
       (function(){
         try{
-          var t=localStorage.getItem('isnaevy-theme');
+          var t=localStorage.getItem('isnaevy-theme');var m=localStorage.getItem('isnaevy-mode');if(!m&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)m='dark';if(m==='dark')document.documentElement.setAttribute('data-mode','dark');
           if(t&&t!=='purple')document.documentElement.setAttribute('data-theme',t);
         }catch(e){}
       })();
@@ -25,7 +25,7 @@
   <body>
     <header class="topbar">
       <a class="wordmark" href="index.html#top" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a>
-      <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="journal.html">Journal</a><a href="about.html">About</a><div class="theme-picker" data-theme-picker>
+      <nav aria-label="Main navigation"><a href="index.html#work">Projects</a><a href="research.html">Research</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a><div class="theme-picker" data-theme-picker>
           <button class="theme-toggle-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Theme palette: Purple">
             <span class="theme-current-dot" aria-hidden="true"></span>
             <span class="theme-btn-text">Theme</span>
@@ -57,16 +57,19 @@
         <a class="nav-contact" href="contact.html">Say hello <span>↗︎</span></a></nav>
     </header>
     <main>
-<div class="wrap journal-hero"><p class="eyebrow">ABOUT ISNAEVY</p><h1>Independent work, <em>made with care.</em></h1><p class="journal-deck">Isnaevy is the home for the projects I build on my own: games, creative tools, and research experiments. I’m Ishani, and I work on them from India.</p></div><div class="wrap journal-layout page-single"><article class="journal-body"><section><p class="eyebrow">01 / THE STUDIO</p><h2>What Isnaevy is</h2>
-<p>Isnaevy is an independent studio and portfolio. Each project here is something I designed and built myself, and each one starts from a small question: what would make this easier, calmer, or more fun for the person using it?</p>
-<p>The current projects include <strong>Vera</strong>, a creative canvas for designing and arranging ideas; <strong>Potted</strong>, a cozy pixel-art plant nursery game; <strong>Finlit</strong>, a pixel-art financial life simulation; <strong>Scoreplay Studio</strong>, a sheet-music player; and in-browser utilities like <strong>Clipper</strong> (lossless sprite background removal) and <strong>Plopper</strong> (visual sprite coordinate placement). Most are still in development, and the site says so on each project.</p></section>
-<section><p class="eyebrow">02 / HOW I WORK</p><h2>Small, finished steps</h2>
-<p>I prefer building something people can try over describing something they might one day use. I write about the decisions behind each project in the <a href="journal.html">journal</a>, including the parts that are uncertain or unfinished.</p>
-<p>My other interest is applied research, particularly how we measure and trust systems that use language models. That work shapes how I think about evidence in everything else I make.</p></section>
-<section><p class="eyebrow">03 / GET IN TOUCH</p><h2>Say hello</h2>
-<p>If you have feedback on a project, a question, or an idea you want to talk through, see the <a href="contact.html">contact page</a> or write to <a href="mailto:ishani.chakraborty2005@gmail.com">ishani.chakraborty2005@gmail.com</a>. Project source code is on <a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub</a>.</p></section></article></div>
+<div class="wrap journal-hero"><p class="eyebrow">ABOUT</p><h1>I'm Ishani. <em>I like finding out.</em></h1><p class="journal-deck">I'm a computer science student at PES University. I research AI security, and I explore everything else by building it.</p></div><div class="wrap journal-layout page-single"><article class="journal-body"><section><p class="eyebrow">01 / RESEARCH</p><h2>What I work on</h2>
+<p>My research is on the security of AI systems, mostly language models that can take actions. I'm building <strong>Kavach</strong>, a runtime security monitor for LLM agents, as my capstone project. In 2026 I was a research intern at <strong>IIT Kharagpur</strong>, where I built an insurance pricing framework for LLM deployments, and at <strong>SPJIMR</strong>.</p>
+<p>The details are on the <a href="research.html">research page</a>.</p></section>
+<section><p class="eyebrow">02 / EXPLORING</p><h2>How I learn</h2>
+<p>I got into security through capture-the-flag competitions, where the whole job is to look at a system and ask what it will do that nobody intended. That question stuck. It is the same one I ask about AI agents now.</p>
+<p>I approach most things that way. When something makes me curious, I build a small version of it and see what I learn. That is how I ended up making pixel-art games like <a href="finlit.html">Finlit</a> and <a href="potted.html">Potted</a>, a wish-making experience called <a href="https://eleveneleven.isnaevy.com/" target="_blank" rel="noreferrer">Eleven Eleven</a>, a creative canvas called <a href="vera.html">Vera</a>, and a walkable 3D model of a corridor on my campus.</p>
+<p>These projects are finished work that I'm proud of. They are also how I practice: each one taught me something about design, shipping, or evidence that I bring back to research.</p></section>
+<section><p class="eyebrow">03 / THIS SITE</p><h2>Why "Isnaevy"</h2>
+<p>Isnaevy is the name I put on everything I make on my own. This site holds my research, my projects, and a <a href="journal.html">journal</a> where I write down decisions and open questions, including the parts that are unfinished.</p></section>
+<section><p class="eyebrow">04 / GET IN TOUCH</p><h2>Say hello</h2>
+<p>Write to <a href="mailto:ishani.chakraborty2005@gmail.com">ishani.chakraborty2005@gmail.com</a>, or find me on <a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub</a> and <a href="https://www.linkedin.com/in/ishani-chakraborty-722708296/" target="_blank" rel="noreferrer">LinkedIn</a>.</p></section></article></div>
     </main>
-    <footer class="footer wrap"><a class="wordmark" href="index.html" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a><span class="footer-note">Thoughtfully made, one idea at a time.</span><div class="footer-right"><a href="journal.html">Journal</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub ↗︎</a><span>© <span id="year">2026</span> Isnaevy</span></div></footer>
+    <footer class="footer wrap"><a class="wordmark" href="index.html" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a><span class="footer-note">Thoughtfully made, one idea at a time.</span><div class="footer-right"><a href="research.html">Research</a><a href="journal.html">Journal</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub ↗︎</a><span>© <span id="year">2026</span> Isnaevy</span></div></footer>
     <script src="script.js"></script>
   </body>
 </html>

@@ -887,3 +887,24 @@ a:focus-visible{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--focus-ring)}
 @media(max-width:720px){.eleven-visual{padding:16px 16px 14px}.eleven-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eleven-brand{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.eleven-logo{max-width:170px}.eleven-card .project-meta{flex-direction:column;align-items:stretch}.eleven-cta{justify-content:center}}
 @media(max-width:420px){.eleven-brand{flex-direction:column;align-items:flex-start}.eleven-still figcaption{font-size:7px;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.eleven-spark{animation:none;opacity:.7}}
+
+/* ---------- Dark mode (inner pages) ---------- */
+.mode-btn{width:44px;height:24px;padding:2px;border-radius:99px;border:1px solid var(--line);background:var(--pill-bg,#f7f2fa);display:flex;cursor:pointer;flex-shrink:0}
+.mode-knob{width:18px;height:18px;border-radius:50%;background:#f5c451;box-shadow:inset -5px -3px 0 #e89a3c;transition:transform .25s,background .25s,box-shadow .25s}
+[data-mode="dark"] .mode-knob{transform:translateX(20px);background:#e9e3ff;box-shadow:inset -6px -2px 0 #8f7fd0}
+html[data-mode="dark"]{
+  --ink:#f1eafa;--muted:#a99fbd;--paper:#17131f;--white:#211b2d;--line:#3a3150;
+  --accent:#f08fc0;--accent-soft:#2c2233;--accent-2:#b3a2f0;--section-bg:#1d1827;
+  --explore-bg:#211b2d;--explore-border:#3a3150;--backdrop-bg:#241d31;
+  --selection-bg:#4a3a66;--selection-ink:#fff;--focus-ring:#b3a2f0;--nav-hover:#f08fc0;
+  --pill-bg:#2b2339;--pill-hover:#3a3150;--dropdown-bg:#211b2d;--dropdown-border:#3a3150;
+  --dropdown-shadow:0 16px 38px rgba(0,0,0,.5);
+  color-scheme:dark;background:#17131f;
+}
+[data-mode="dark"] body{background:var(--paper);color:var(--ink)}
+[data-mode="dark"] .brand-signature{filter:invert(1) brightness(1.7)}
+[data-mode="dark"] .journal-hero h1 em{color:var(--accent)}
+[data-mode="dark"] .journal-body p,[data-mode="dark"] .journal-body li,[data-mode="dark"] .journal-body ul,[data-mode="dark"] .journal-deck,[data-mode="dark"] .footer-note,[data-mode="dark"] .footer-right,[data-mode="dark"] .footer-right a,[data-mode="dark"] .topbar nav,[data-mode="dark"] .eyebrow{color:var(--muted)}
+[data-mode="dark"] .journal-body h2,[data-mode="dark"] .journal-body h3,[data-mode="dark"] .journal-body strong,[data-mode="dark"] h1,[data-mode="dark"] h2,[data-mode="dark"] h3{color:var(--ink)}
+[data-mode="dark"] .journal-body a{color:var(--accent)}
+[data-mode="dark"] .nav-contact{box-shadow:0 0 0 1px var(--line);color:var(--ink)}

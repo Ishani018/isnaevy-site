@@ -3,7 +3,14 @@
   var desktop = document.querySelector('.desktop');
   var wins = Array.prototype.slice.call(document.querySelectorAll('.win'));
   var wide = window.matchMedia('(min-width: 900px)');
-  var z = 10, opened = 0;
+  var z = 10, opened = 0, scale = 1;
+
+  /* Scale the whole desktop up on big screens so it fills them (designed at 1280 x 780). */
+  function fit() {
+    scale = wide.matches ? Math.min(1.8, Math.max(1, Math.min(window.innerWidth / 1280, window.innerHeight / 780))) : 1;
+    root.style.setProperty('--z', scale.toFixed(3));
+  }
+  fit();
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -52,6 +59,7 @@
       x += Math.max(0, (desktop.clientWidth - 1100) / 3);
     } else {
       x = parseFloat(x); y = parseFloat(y);
+      y += Math.max(0, (desktop.clientHeight - 700) * 0.45);
       if (x < 0) x = desktop.clientWidth - w.offsetWidth + x;
       else x += Math.max(0, (desktop.clientWidth - 1180) / 3);
     }
@@ -82,12 +90,12 @@
     var bar = w.querySelector('.win-bar'), drag = null;
     bar.addEventListener('pointerdown', function (e) {
       if (!wide.matches || e.target.closest('.win-close')) return;
-      drag = { x: e.clientX - w.offsetLeft, y: e.clientY - w.offsetTop };
+      drag = { px: e.clientX, py: e.clientY, x: w.offsetLeft, y: w.offsetTop };
       w.classList.add('dragging');
       bar.setPointerCapture(e.pointerId);
     });
     bar.addEventListener('pointermove', function (e) {
-      if (drag) place(w, e.clientX - drag.x, e.clientY - drag.y);
+      if (drag) place(w, drag.x + (e.clientX - drag.px) / scale, drag.y + (e.clientY - drag.py) / scale);
     });
     function end() { drag = null; w.classList.remove('dragging'); }
     bar.addEventListener('pointerup', end);
@@ -98,7 +106,7 @@
   var nowWin = document.getElementById('win-now');
   if (nowWin && wide.matches && desktop.clientWidth < 1200) nowWin.hidden = true;
   layoutAll();
-  window.addEventListener('resize', layoutAll);
+  window.addEventListener('resize', function () { fit(); layoutAll(); });
   var hello = document.getElementById('win-hello');
   if (hello) focusWin(hello);
 

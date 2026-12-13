@@ -134,7 +134,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Free-floating windows on wide screens, when scripting is available */
 @media (min-width: 900px) {
-  .js .desktop { height: calc(100vh - 52px); min-height: 700px; padding: 0; }
+  .js .os-bar, .js .desktop { zoom: var(--z, 1); }
+  .js .desktop { height: calc(100vh / var(--z, 1) - 52px); min-height: 640px; padding: 0; }
+  .js .polaroids { display: block; }
   .js .dicons { position: absolute; left: 20px; top: 22px; grid-template-columns: 88px; gap: 10px; margin: 0; max-height: calc(100% - 60px); grid-auto-flow: column; grid-template-rows: repeat(5, auto); }
   .js .wins { display: block; max-width: none; margin: 0; }
   .js .win { position: absolute; max-width: calc(100vw - 40px); }
@@ -147,3 +149,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .win.pop { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Project snapshots scattered on the desktop (wide screens only) */
+.polaroids { display: none; }
+.polaroid { position: absolute; z-index: 5; width: 168px; padding: 8px 8px 6px; background: var(--win); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 5px 5px 0 var(--shadow); transition: transform .18s; }
+[data-mode="dark"] .polaroid { border-color: #0e0b14; }
+.polaroid img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: top center; border-radius: 5px; }
+.polaroid span { display: block; padding-top: 5px; text-align: center; font: 400 13px var(--pixel); color: var(--ink); }
+.polaroid.p1 { right: 318px; bottom: 58px; transform: rotate(-7deg); }
+.polaroid.p2 { right: 168px; bottom: 82px; transform: rotate(4deg); }
+.polaroid.p3 { right: 26px; bottom: 50px; transform: rotate(-3deg); }
+.polaroid:hover { transform: rotate(0) translateY(-8px) scale(1.05); z-index: 6; }
+.note { position: absolute; z-index: 4; left: 250px; bottom: 64px; width: 190px; padding: 14px 16px; background: #f9e2a0; color: #3b2f12; border: 2px solid #281f3b; border-radius: 4px 4px 14px 4px; box-shadow: 4px 4px 0 var(--shadow); transform: rotate(-3deg); font: 400 14px/1.45 var(--pixel); }
+.note b { display: block; margin-bottom: 4px; font-weight: 600; }
+@media (max-height: 700px) { .js .note { display: none; } }

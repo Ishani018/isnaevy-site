@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tool-page">
 <head>
     <meta name="google-adsense-account" content="ca-pub-9284664302294987">
 <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
 <title>Plopper — visual sprite placement & coordinate export — Isnaevy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
   :root {
@@ -267,12 +267,14 @@
   }
   .empty { color: var(--muted); text-align: center; margin-top: 30px; padding: 0 20px; line-height: 1.6; font-size: 12px; }
 </style>
-</head>
+    <link rel="stylesheet" href="os-page.css" />
+  </head>
 <body>
-<header class="topbar">
-  <a class="wordmark" href="index.html" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a>
-  <nav aria-label="Main navigation"><a href="index.html#work">Projects</a><a href="research.html">Research</a><a href="journal.html">Journal</a><a href="about.html">About</a><a class="nav-contact" href="contact.html">Say hello <span>↗︎</span></a></nav>
-</header>
+<header class="os-bar">
+      <a class="os-logo" href="index.html" aria-label="Isnaevy home, back to the desktop"><img class="logo-light" src="assets/isnaevy-logo.png" alt="Isnaevy" /><img class="logo-dark" src="assets/isnaevy-logo-white.png" alt="" /></a>
+      <nav class="os-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="index.html#projects">Projects</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
+      <div class="os-right"><a class="os-back" href="index.html">← Desktop</a></div>
+    </header>
 
   <div class="main-app-wrap">
   <div id="sidebar">

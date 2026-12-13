@@ -4,59 +4,34 @@
     <meta name="google-adsense-account" content="ca-pub-9284664302294987">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fcfaff" />
+    <meta name="theme-color" content="#f3ecfb" />
     <meta name="description" content="Potted is a pixel-art nursery game built around growing flowers, collecting plants, adopting pets, and arranging a little shop. Its central promise is gentle progress: a seed becomes a flower because the…" />
     <title>Designing a cozy loop around care, not urgency — Isnaevy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9284664302294987" crossorigin="anonymous"></script>
       <script>
       (function(){
         try{
           var t=localStorage.getItem('isnaevy-theme');var m=localStorage.getItem('isnaevy-mode');if(!m&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)m='dark';if(m==='dark')document.documentElement.setAttribute('data-mode','dark');
-          if(t&&t!=='purple')document.documentElement.setAttribute('data-theme',t);
         }catch(e){}
       })();
     </script>
+      <link rel="stylesheet" href="os-page.css" />
   </head>
   <body>
-    <header class="topbar">
-      <a class="wordmark" href="index.html#top" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a>
-      <nav aria-label="Main navigation"><a href="index.html#work">Projects</a><a href="research.html">Research</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a><div class="theme-picker" data-theme-picker>
-          <button class="theme-toggle-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Theme palette: Purple">
-            <span class="theme-current-dot" aria-hidden="true"></span>
-            <span class="theme-btn-text">Theme</span>
-            <span class="theme-btn-caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="theme-dropdown" role="menu" aria-label="Choose color theme" hidden>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="purple">
-              <span class="theme-swatch swatch-purple" aria-hidden="true"></span>
-              <span class="theme-option-label">Purple</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="blue">
-              <span class="theme-swatch swatch-blue" aria-hidden="true"></span>
-              <span class="theme-option-label">Blue</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="pink">
-              <span class="theme-swatch swatch-pink" aria-hidden="true"></span>
-              <span class="theme-option-label">Pink</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="green">
-              <span class="theme-swatch swatch-green" aria-hidden="true"></span>
-              <span class="theme-option-label">Green</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-          </div>
-        </div>
-        <a class="nav-contact" href="contact.html">Say hello <span>↗︎</span></a></nav>
+    <header class="os-bar">
+      <a class="os-logo" href="index.html" aria-label="Isnaevy home, back to the desktop"><img class="logo-light" src="assets/isnaevy-logo.png" alt="Isnaevy" /><img class="logo-dark" src="assets/isnaevy-logo-white.png" alt="" /></a>
+      <nav class="os-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="index.html#projects">Projects</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
+      <div class="os-right"><a class="os-back" href="index.html">← Desktop</a><button class="mode-btn" id="mode-btn" type="button" aria-pressed="false" aria-label="Dark mode"><span class="mode-knob"></span></button></div>
     </header>
-    <main>
+    <main class="page-desk">
+      <section class="win page-win" aria-labelledby="page-win-title">
+        <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="win-title" id="page-win-title">journal / potted</p><a class="win-close" href="index.html" aria-label="Close and go back to the desktop">×</a></header>
+        <div class="win-body">
 <div class="wrap journal-hero"><p class="eyebrow">GAME DESIGN · POTTED</p><h1>Designing a cozy loop around care, not urgency</h1><p class="journal-deck">A field note by Ishani · about 2 min read</p></div><div class="wrap journal-layout page-single"><article class="journal-body">
             <p><a href="https://github.com/Ishani018/Potted" target="_blank" rel="noreferrer">Potted</a> is a pixel-art nursery game built around growing flowers, collecting plants, adopting pets, and arranging a little shop. Its central promise is gentle progress: a seed becomes a flower because the player tended it, and that flower becomes part of a place the player can make their own.</p>
             <p>That promise creates a design test for every system. If planting, watering, and waiting are the core actions, then a shop, collection screen, home, and pet area should make those actions feel more meaningful—not compete with them. A map can make the world legible, but too many destinations can turn a calm routine into a checklist. A collection can reward attention, but it needs to remain understandable as it grows.</p>
@@ -81,6 +56,8 @@
             <div class="shot-pair"><figure class="journal-figure"><img src="assets/potted-2.jpg" alt="Potted town map" loading="lazy" /><figcaption>The town map: five destinations.</figcaption></figure><figure class="journal-figure"><img src="assets/potted-5.jpg" alt="Potted pet adoption room" loading="lazy" /><figcaption>The adoption room.</figcaption></figure></div>
             <p class="journal-caption">Project details and current source: <a href="https://github.com/Ishani018/Potted" target="_blank" rel="noreferrer">github.com/Ishani018/Potted</a>.</p>
           <section class="related"><p class="eyebrow">KEEP READING</p><p><a href="potted.html">Project page: Potted →</a></p><div class="related-grid"><a class="related-card" href="journal-finlit.html"><span>SYSTEMS DESIGN · FINLIT</span><strong>Turning money decisions into a life simulation</strong></a><a class="related-card" href="journal-vera-scoreplay.html"><span>INTERACTION DESIGN · VERA & SCOREPLAY</span><strong>Creative tools should make the next action feel possible</strong></a><a class="related-card" href="journal-measurement.html"><span>RESEARCH DESK · MEASUREMENT & TRUST</span><strong>When a score is not the same thing as confidence</strong></a><a class="related-card" href="journal-next.html"><span>NEXT EXPERIMENTS</span><strong>Build logs that leave a trail someone else can follow</strong></a></div><p><a href="journal.html">← All field notes</a></p></section></article></div>
+    </div>
+      </section>
     </main>
     <footer class="footer wrap"><a class="wordmark" href="index.html" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a><span class="footer-note">Thoughtfully made, one idea at a time.</span><div class="footer-right"><a href="research.html">Research</a><a href="journal.html">Journal</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub ↗︎</a><span>© <span id="year">2026</span> Isnaevy</span></div></footer>
     <script src="script.js"></script>

@@ -4,59 +4,34 @@
     <meta name="google-adsense-account" content="ca-pub-9284664302294987">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fcfaff" />
+    <meta name="theme-color" content="#f3ecfb" />
     <meta name="description" content="FinLit is a mobile financial-literacy RPG. Its described systems connect work and salary to everyday needs, health, housing, debt, investing, family events, and long-term retirement goals. That combination…" />
     <title>Turning money decisions into a life simulation — Isnaevy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9284664302294987" crossorigin="anonymous"></script>
       <script>
       (function(){
         try{
           var t=localStorage.getItem('isnaevy-theme');var m=localStorage.getItem('isnaevy-mode');if(!m&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)m='dark';if(m==='dark')document.documentElement.setAttribute('data-mode','dark');
-          if(t&&t!=='purple')document.documentElement.setAttribute('data-theme',t);
         }catch(e){}
       })();
     </script>
+      <link rel="stylesheet" href="os-page.css" />
   </head>
   <body>
-    <header class="topbar">
-      <a class="wordmark" href="index.html#top" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a>
-      <nav aria-label="Main navigation"><a href="index.html#work">Projects</a><a href="research.html">Research</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a><div class="theme-picker" data-theme-picker>
-          <button class="theme-toggle-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Theme palette: Purple">
-            <span class="theme-current-dot" aria-hidden="true"></span>
-            <span class="theme-btn-text">Theme</span>
-            <span class="theme-btn-caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="theme-dropdown" role="menu" aria-label="Choose color theme" hidden>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="purple">
-              <span class="theme-swatch swatch-purple" aria-hidden="true"></span>
-              <span class="theme-option-label">Purple</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="blue">
-              <span class="theme-swatch swatch-blue" aria-hidden="true"></span>
-              <span class="theme-option-label">Blue</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="pink">
-              <span class="theme-swatch swatch-pink" aria-hidden="true"></span>
-              <span class="theme-option-label">Pink</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="theme-option" type="button" role="menuitem" data-theme-value="green">
-              <span class="theme-swatch swatch-green" aria-hidden="true"></span>
-              <span class="theme-option-label">Green</span>
-              <span class="theme-check" aria-hidden="true">✓</span>
-            </button>
-          </div>
-        </div>
-        <a class="nav-contact" href="contact.html">Say hello <span>↗︎</span></a></nav>
+    <header class="os-bar">
+      <a class="os-logo" href="index.html" aria-label="Isnaevy home, back to the desktop"><img class="logo-light" src="assets/isnaevy-logo.png" alt="Isnaevy" /><img class="logo-dark" src="assets/isnaevy-logo-white.png" alt="" /></a>
+      <nav class="os-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="index.html#projects">Projects</a><a href="now.html">Now</a><a href="journal.html">Journal</a><a href="about.html">About</a></nav>
+      <div class="os-right"><a class="os-back" href="index.html">← Desktop</a><button class="mode-btn" id="mode-btn" type="button" aria-pressed="false" aria-label="Dark mode"><span class="mode-knob"></span></button></div>
     </header>
-    <main>
+    <main class="page-desk">
+      <section class="win page-win" aria-labelledby="page-win-title">
+        <header class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="win-title" id="page-win-title">journal / finlit</p><a class="win-close" href="index.html" aria-label="Close and go back to the desktop">×</a></header>
+        <div class="win-body">
 <div class="wrap journal-hero"><p class="eyebrow">SYSTEMS DESIGN · FINLIT</p><h1>Turning money decisions into a life simulation</h1><p class="journal-deck">A field note by Ishani · about 2 min read</p></div><div class="wrap journal-layout page-single"><article class="journal-body">
             <p><a href="https://github.com/Ishani018/finlit" target="_blank" rel="noreferrer">FinLit</a> is a mobile financial-literacy RPG. Its described systems connect work and salary to everyday needs, health, housing, debt, investing, family events, and long-term retirement goals. That combination interests me because it treats money as part of a life rather than as a spreadsheet detached from consequences.</p>
             <p>The hard design problem is not adding more financial features. It is making the cause and effect readable. If the player takes a job, spends on groceries, advances a month, or buys a home, the game should make clear what changed and why. Otherwise complexity feels arbitrary, and advice arrives too late to help.</p>
@@ -75,6 +50,8 @@
             <div class="journal-callout"><strong>Design principle:</strong> A simulation teaches best when its rules are legible enough to reason about. If the player cannot connect an outcome to a choice, adding another lesson or tooltip will not fix the underlying model.</div>
             <p class="journal-caption">The project README describes the game loop and its current feature set: <a href="https://github.com/Ishani018/finlit" target="_blank" rel="noreferrer">FinLit on GitHub</a>.</p>
           <section class="related"><p class="eyebrow">KEEP READING</p><p><a href="finlit.html">Project page: Finlit →</a></p><div class="related-grid"><a class="related-card" href="journal-potted.html"><span>GAME DESIGN · POTTED</span><strong>Designing a cozy loop around care, not urgency</strong></a><a class="related-card" href="journal-vera-scoreplay.html"><span>INTERACTION DESIGN · VERA & SCOREPLAY</span><strong>Creative tools should make the next action feel possible</strong></a><a class="related-card" href="journal-measurement.html"><span>RESEARCH DESK · MEASUREMENT & TRUST</span><strong>When a score is not the same thing as confidence</strong></a><a class="related-card" href="journal-next.html"><span>NEXT EXPERIMENTS</span><strong>Build logs that leave a trail someone else can follow</strong></a></div><p><a href="journal.html">← All field notes</a></p></section></article></div>
+    </div>
+      </section>
     </main>
     <footer class="footer wrap"><a class="wordmark" href="index.html" aria-label="Isnaevy home"><img class="brand-signature" src="assets/isnaevy-logo.png" alt="Isnaevy" /></a><span class="footer-note">Thoughtfully made, one idea at a time.</span><div class="footer-right"><a href="research.html">Research</a><a href="journal.html">Journal</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="https://github.com/Ishani018" target="_blank" rel="noreferrer">GitHub ↗︎</a><span>© <span id="year">2026</span> Isnaevy</span></div></footer>
     <script src="script.js"></script>

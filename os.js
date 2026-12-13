@@ -110,6 +110,11 @@
   var hello = document.getElementById('win-hello');
   if (hello) focusWin(hello);
 
+  /* index.html#projects (or any window name) opens that window */
+  function fromHash() { var id = location.hash.slice(1); if (id && document.getElementById('win-' + id)) openWin(id); }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+
   /* ---- CV icon appears only when the file exists ---- */
   var cv = document.getElementById('cv-icon');
   if (cv && window.fetch) {

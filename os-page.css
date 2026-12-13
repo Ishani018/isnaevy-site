@@ -1,0 +1,67 @@
+/* Desktop look for every page except the homepage: shared menu bar,
+   dotted wallpaper, and the page content inside one window. Loaded after styles.css. */
+:root {
+  --wall-a: #f3ecfb; --wall-b: #fde8f1; --dot: rgba(102, 84, 167, .14);
+  --win: #fffdff; --bar: #f4ecfb; --frame: #281f3b; --shadow: rgba(40, 31, 59, .16);
+  --pixel: 'Pixelify Sans', 'DM Mono', monospace;
+}
+html[data-mode="dark"] {
+  --wall-a: #17131f; --wall-b: #241a2c; --dot: rgba(179, 162, 240, .13);
+  --win: #211b2d; --bar: #2b2339; --frame: #0e0b14; --shadow: rgba(0, 0, 0, .45);
+  --paper: #211b2d;
+}
+html { background: var(--wall-a); }
+body, [data-mode="dark"] body {
+  min-height: 100vh;
+  background: radial-gradient(var(--dot) 1.5px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(160deg, var(--wall-a), var(--wall-b)) fixed;
+}
+
+/* ---------- Menu bar ---------- */
+.os-bar {
+  position: sticky; top: 0; z-index: 900; height: 52px; padding: 0 18px;
+  display: flex; align-items: center; gap: 22px;
+  background: color-mix(in srgb, var(--win) 82%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.os-logo { flex-shrink: 0; }
+.os-logo img { display: block; height: 30px; width: auto; }
+.logo-dark, [data-mode="dark"] .logo-light { display: none; }
+[data-mode="dark"] .logo-dark { display: block; }
+.os-nav { display: flex; gap: 20px; font: 500 13px var(--sans); color: var(--muted); }
+.os-nav a:hover, .os-back:hover { color: var(--accent); }
+.os-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.os-back { font: 400 13px var(--pixel); color: var(--muted); white-space: nowrap; }
+
+/* ---------- The page window ---------- */
+.page-desk { padding: 30px 20px 10px; }
+.page-win {
+  width: min(1120px, 100%); margin: 0 auto; overflow: hidden;
+  background: var(--win); border: 2px solid var(--frame); border-radius: 16px; box-shadow: 8px 8px 0 var(--shadow);
+}
+.page-win .win-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px 0 14px; background: var(--bar); border-bottom: 2px solid var(--frame); }
+.win-dots { display: flex; gap: 5px; }
+.win-dots i { width: 9px; height: 9px; border-radius: 50%; background: #f7b6d4; border: 1.5px solid var(--frame); }
+.win-dots i:nth-child(2) { background: #f9e2a0; } .win-dots i:nth-child(3) { background: #bfe8d2; }
+.win-title { flex: 1; margin: 0; font: 400 14px var(--pixel); letter-spacing: .02em; color: var(--ink); }
+.win-close { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; font-size: 18px; line-height: 1; color: var(--muted); }
+.win-close:hover { background: var(--accent); color: #fff; }
+.page-win .win-body { background: var(--win); }
+.page-win .wrap { width: min(1160px, calc(100% - 72px)); }
+
+/* footer sits on the wallpaper under the window */
+.footer.wrap { width: min(1120px, calc(100% - 40px)); height: auto; min-height: 64px; padding: 14px 4px 26px; border-top: 0; flex-wrap: wrap; gap: 10px 20px; }
+.footer .footer-note, .footer-right { font-family: var(--pixel); font-size: 12px; }
+
+/* Scale up on big screens, like the homepage */
+@media (min-width: 900px) {
+  .os-bar, .page-desk, .footer.wrap { zoom: var(--z, 1); }
+  .footer.wrap { width: min(1120px, calc(100vw / var(--z, 1) - 40px)); }
+}
+@media (max-width: 899px) {
+  .os-nav { gap: 14px; }
+  .os-nav a:nth-child(n+4), .os-back { display: none; }
+  .page-desk { padding: 18px 10px 6px; }
+  .page-win .wrap { width: calc(100% - 36px); }
+}
+/* Tool pages (Clipper, Plopper) keep their own workspace under the shared bar */
+.tool-page body { background: var(--paper); }

@@ -53,3 +53,4 @@ dialog{border:0;padding:0;margin:auto;max-width:calc(100vw - 24px);max-height:ca
 body.away #card,body.away #tool,body.away #undo,body.away #mode,body.away #say{display:none!important}#views{z-index:2}.acts{z-index:2}
 @media(max-width:900px){#out{inset:0 0 auto 0;height:100%}body.away .tray>div{visibility:hidden}body.away .tray{background:none;pointer-events:none}#out p{top:calc(74px + env(safe-area-inset-top));left:16px}#out .pin{font-size:13.500px;padding:9px 10px}}
 #out:not(.turn) p small{display:none}
+@media(max-width:900px){body.away #views{bottom:calc(24px + env(safe-area-inset-bottom))}}@media(max-height:520px) and (max-width:900px){#out p{display:none}body.away #views{bottom:calc(12px + env(safe-area-inset-bottom))}}

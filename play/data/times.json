@@ -1,1 +1,1 @@
-{"lake": ["day"], "guest": ["day"], "kids": ["day"], "kitchen": ["day"], "bath": ["day"], "cellar": ["day"]}
+{"guest": ["morning", "day", "golden", "evening"], "kids": ["morning", "day", "golden", "evening"], "kitchen": ["day", "golden"], "bath": ["morning", "day", "golden", "evening"], "lake": ["day", "golden"], "cellar": ["day"]}

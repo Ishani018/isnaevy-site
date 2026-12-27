@@ -1,0 +1,16 @@
+// The house outside: drag to walk round it. Room names stay fixed to their windows.
+const H = document.getElementById('house'), V = JSON.parse(H.dataset.view), cv = H.querySelector('canvas'), pins = [...H.querySelectorAll('.pin')].map(a => ({ a, p: a.dataset.at.split(',').map(Number), h: +(a.dataset.h || 34) }));
+const N = V.cams.length, F = []; let at = V.start ?? 0, want = at, ready = 1;
+const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a); return a.map(v => v / l); };
+function place() {
+	const w = H.clientWidth, h = H.clientHeight, i = Math.min(N - 1, Math.floor(at)), j = Math.min(N - 1, i + 1), k = at - i, [p, t] = [0, 1].map(q => V.cams[i][q].map((v, n) => v + (V.cams[j][q][n] - v) * k)), f = unit(sub(t, p)), r = unit(cross(f, [0, 0, 1])), u = cross(r, f);
+	const s = Math.max(w / 16, h / 9), iw = s * 16, ih = s * 9, fx = w < h ? .5 : V.focus ?? .5; for (const { a, p: q, h: up } of pins) { const d = sub(q, p), z = dot(d, f), x = dot(d, r) / z * V.lens / 36, y = dot(d, u) / z * V.lens / 36 * 16 / 9; const X = (x + .5) * iw - (iw - w) * fx, Y = (.5 - y) * ih - (ih - h) / 2, bw = a.offsetWidth; a.style.setProperty('--h', up + 'px'); a.style.transform = `translate(${X - bw / 2}px,${Y - up - a.offsetHeight}px)`; a.style.visibility = X < bw / 2 + 4 || X > w - bw / 2 - 4 ? 'hidden' : 'visible'; }
+	if (F.length && cv) { const dpr = Math.min(2, devicePixelRatio), W = Math.round(w * dpr), G = Math.round(h * dpr); if (cv.width != W || cv.height != G) { cv.width = W; cv.height = G; } let n = Math.round(at); while (n > 0 && !F[n]?.ok) n--; const m = F[n]?.ok ? F[n] : F.find(x => x?.ok); if (m) cv.getContext('2d').drawImage(m, -(iw - w) * fx * dpr, -(ih - h) / 2 * dpr, iw * dpr, ih * dpr); }
+}
+addEventListener('resize', place); document.fonts?.ready.then(place); place();
+if (N > 1) {
+	const order = [...Array(N).keys()].sort((a, b) => (a % 8 ? a % 4 ? a % 2 ? 3 : 2 : 1 : 0) - (b % 8 ? b % 4 ? b % 2 ? 3 : 2 : 1 : 0) || Math.abs(a - at) - Math.abs(b - at)); let q = 0; const next = () => { const n = order[q++]; if (n == null) return; const m = new Image(); m.onload = () => { m.ok = 1; F[n] = m; H.classList.add('turn'); place(); next(); }; m.onerror = next; m.src = V.src.replace('#', String(n).padStart(2, '0')); }; addEventListener('load', () => { for (let i = 0; i < 4; i++) next(); });
+	let d = null, run = 0; const step = () => { run = 0; const e = want - at; if (Math.abs(e) < .01) { at = want; place(); return; } at += e * .14; place(); run = requestAnimationFrame(step); }, go = (v) => { want = Math.max(0, Math.min(N - 1, v)); run ||= requestAnimationFrame(step); };
+	H.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; d = { x: e.clientX, w: want }; H.classList.add('held'); H.setPointerCapture(e.pointerId); }); H.addEventListener('pointermove', (e) => { if (d) go(d.w - (e.clientX - d.x) / H.clientWidth * N * .8); }); for (const k of ['pointerup', 'pointercancel']) H.addEventListener(k, () => { d = null; H.classList.remove('held'); });
+	H.tabIndex = 0; H.addEventListener('keydown', (e) => { if (e.key == 'ArrowLeft') go(want - 3); if (e.key == 'ArrowRight') go(want + 3); });
+}

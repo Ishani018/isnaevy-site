@@ -1,0 +1,115 @@
+{
+ "redirects": [
+  {
+   "source": "/research",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/research.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/now",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/now.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-finlit",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-finlit.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-measurement",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-measurement.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-next",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-next.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-potted",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-potted.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-vera-scoreplay",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/journal-vera-scoreplay.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/vera",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/vera.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/scoreplay",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/scoreplay.html",
+   "destination": "/",
+   "permanent": false
+  }
+ ],
+ "headers": [
+  {
+   "source": "/play/data/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=3600, stale-while-revalidate=604800"
+    }
+   ]
+  }
+ ]
+}

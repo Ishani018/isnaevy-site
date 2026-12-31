@@ -17,4 +17,7 @@ if (N > 1) {
 }
 return place;
 }
+document.querySelectorAll('.nav-menu a').forEach((link) => {
+	link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+});
 { const H = document.getElementById('house'); if (H?.dataset.view) house(H); }
